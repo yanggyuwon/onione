@@ -1,4 +1,15 @@
 /* 상명대학교 소프트웨어학과 홈페이지 (비공식 학습용). 화면 글은 공식 사이트에 있는 글만 사용 */
+var PG=document.body.getAttribute('data-page');
+var NAV=(window.performance&&performance.getEntriesByType&&performance.getEntriesByType('navigation')[0])||{};
+var LEAVING=NAV.type==='reload'&&PG!=='first';
+if(LEAVING)location.replace('index.html');
+function getTheme(){var t=null;try{t=localStorage.getItem('theme');}catch(e){}return t==='light'?'light':'dark';}
+function paintToggle(){var lt=document.documentElement.getAttribute('data-theme')==='light';document.querySelectorAll('.tg').forEach(function(tg){tg.textContent=lt?'\u2600':'\u263E';tg.title=lt?'어두운 화면으로 바꾸기':'밝은 화면으로 바꾸기';tg.setAttribute('aria-label',tg.title);});}
+function applyTheme(){document.documentElement.setAttribute('data-theme',getTheme());paintToggle();}
+function setTheme(t){try{localStorage.setItem('theme',t);}catch(e){}applyTheme();}
+applyTheme();
+window.addEventListener('pageshow',applyTheme);
+window.addEventListener('storage',function(e){if(e.key==='theme')applyTheme();});
 var win=document.getElementById('win');
 function L(t){return t.replace(/@([ktvsncpfmeju])\[\[(.*?)\]\]/g,function(a,c,x){return '<span class="'+c+'">'+x+'</span>';});}
 function ln(n,t){return '<div class="ln"><span class="no">'+n+'</span><span class="tx">'+t+'</span></div>';}
@@ -12,8 +23,7 @@ function menu(items,cur,sp,spc,acc){
     act(e,function(){go(x==='홈'?(aud==='s'?'stu':'home'):TO[x]);});m.appendChild(e);});
   if(sp){var e=document.createElement('span');e.className='sp';e.style.setProperty('--o',spc);e.textContent=sp;act(e,function(){go(sp.indexOf('재학생')===0?'stu':'home');});m.appendChild(e);}
   var tg=document.createElement('span');tg.className='tg'+(sp?'':' solo');
-  function paint(){var lt=document.documentElement.getAttribute('data-theme')==='light';tg.textContent=lt?'\u2600':'\u263E';tg.title=lt?'어두운 화면으로 바꾸기':'밝은 화면으로 바꾸기';tg.setAttribute('aria-label',tg.title);}
-  paint();act(tg,function(){var lt=document.documentElement.getAttribute('data-theme')==='light';var nt=lt?'dark':'light';document.documentElement.setAttribute('data-theme',nt);try{localStorage.setItem('theme',nt);}catch(e){}paint();});m.appendChild(tg);
+  act(tg,function(){setTheme(getTheme()==='light'?'dark':'light');});m.appendChild(tg);paintToggle();
   m.style.display='flex';
   win.style.setProperty('--a',acc);
 }
@@ -236,6 +246,7 @@ function go(s){
   if(s==='home')aud='p';if(s==='stu')aud='s';
   location.href=PAGE[s]+((s==='curr'||s==='fac')&&aud==='s'?'?from=student':'');
 }
-var pg=document.body.getAttribute('data-page');
-if(pg==='stu')aud='s';
-({first:showFirst,home:showHome,stu:showStu,curr:showCurr,fac:showFac,notice:showNotice})[pg]();
+if(!LEAVING){
+if(PG==='stu')aud='s';
+({first:showFirst,home:showHome,stu:showStu,curr:showCurr,fac:showFac,notice:showNotice})[PG]();
+}
