@@ -11,7 +11,10 @@ function menu(items,cur,sp,spc,acc){
   items.forEach(function(x){var e=document.createElement('span');e.textContent=x;if(x===cur)e.className='cur';
     act(e,function(){go(x==='홈'?(aud==='s'?'stu':'home'):TO[x]);});m.appendChild(e);});
   if(sp){var e=document.createElement('span');e.className='sp';e.style.setProperty('--o',spc);e.textContent=sp;act(e,function(){go(sp.indexOf('재학생')===0?'stu':'home');});m.appendChild(e);}
-  m.style.display=items.length||sp?'flex':'none';
+  var tg=document.createElement('span');tg.className='tg'+(sp?'':' solo');
+  function paint(){var lt=document.documentElement.getAttribute('data-theme')==='light';tg.textContent=lt?'\u2600':'\u263E';tg.title=lt?'어두운 화면으로 바꾸기':'밝은 화면으로 바꾸기';tg.setAttribute('aria-label',tg.title);}
+  paint();act(tg,function(){var lt=document.documentElement.getAttribute('data-theme')==='light';var nt=lt?'dark':'light';document.documentElement.setAttribute('data-theme',nt);try{localStorage.setItem('theme',nt);}catch(e){}paint();});m.appendChild(tg);
+  m.style.display='flex';
   win.style.setProperty('--a',acc);
 }
 function menuFor(cur){
