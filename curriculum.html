@@ -5,17 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>상명대학교 소프트웨어학과</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body data-page="curr">
 <div class="win" id="win">
-  <div class="tt"><span class="tab"><span class="ci">C</span><span>software.smu.c</span><span class="x">✕</span></span></div>
-  <div class="menu" id="menu"></div>
-  <div class="years" id="years" hidden></div>
-  <div class="ed" id="ed"><noscript>자바스크립트를 켜면 상명대학교 소프트웨어학과 홈페이지를 볼 수 있습니다.</noscript></div>
-  <div class="term" id="term"></div>
-  <div class="st"><span>C</span><span id="stt"></span></div>
+  <header class="tt"><h1 class="sr">상명대학교 소프트웨어학과 교육과정</h1><span class="tab"><span class="ci">C</span><span>software.smu.c</span><span class="x">✕</span></span></header>
+  <nav class="menu" id="menu" aria-label="주 메뉴"><a href="admission.html">홈</a><a href="curriculum.html" class="cur" aria-current="page">교육과정</a><a href="faculty.html">교수진과 연구실</a><a class="sp sp-s" href="student.html">재학생 쪽으로 ↗</a></nav>
+  <div class="years" id="years"><span class="yl">학년 선택</span><span class="yb on" role="button" tabindex="0" data-y="1">1학년</span><span class="yb" role="button" tabindex="0" data-y="2">2학년</span><span class="yb" role="button" tabindex="0" data-y="3">3학년</span><span class="yb" role="button" tabindex="0" data-y="4">4학년</span></div>
+  <main class="ed" id="ed">
+  <div class="ln"><span class="no" aria-hidden="true">1</span><h2 class="tx h"><span class="c">// 교육과정 : 눌러서 자세히 보기</span></h2></div>
+  <div class="ln"><span class="no" aria-hidden="true">2</span><h2 class="tx h"><span class="c">// 1학년 1학기</span></h2></div>
+  <div class="ln"><span class="no" aria-hidden="true">3</span><span class="tx"><span class="j">const</span> <span class="k">char</span> *<span class="v">semester1</span>[] = {</span></div>
+  <div class="ln"><span class="no" aria-hidden="true">4</span><span class="tx">    <span class="chip" data-i="0" role="button" tabindex="0">컴퓨터프로그래밍Ⅰ(PBL)</span><span class="chip" data-i="1" role="button" tabindex="0">소프트웨어개론(SW)</span><span class="chip" data-i="2" role="button" tabindex="0">확률통계(Flip)</span><span class="chip" data-i="3" role="button" tabindex="0">컴퓨터프로그래밍실습I(PBL)</span><span class="chip" data-i="4" role="button" tabindex="0">전공체험(소프트웨어학과)</span></span></div>
+  <div class="ln"><span class="no" aria-hidden="true">5</span><span class="tx">};</span></div>
+  <div class="ln"><span class="no" aria-hidden="true">6</span><h2 class="tx h"><span class="c">// 1학년 2학기</span></h2></div>
+  <div class="ln"><span class="no" aria-hidden="true">7</span><span class="tx"><span class="j">const</span> <span class="k">char</span> *<span class="v">semester2</span>[] = {</span></div>
+  <div class="ln"><span class="no" aria-hidden="true">8</span><span class="tx">    <span class="chip" data-i="5" role="button" tabindex="0">컴퓨터프로그래밍Ⅱ(PBL)</span><span class="chip" data-i="6" role="button" tabindex="0">컴퓨터프로그래밍실습Ⅱ(PBL)</span><span class="chip" data-i="7" role="button" tabindex="0">전공체험(소프트웨어학과)</span><span class="chip" data-i="8" role="button" tabindex="0">이산수학</span><span class="chip" data-i="9" role="button" tabindex="0">웹프로그래밍 및 AI에이전트 활용</span></span></div>
+  <div class="ln"><span class="no" aria-hidden="true">9</span><span class="tx">};</span></div>
+  <div class="sub">
+  <div class="ln"><span class="no" aria-hidden="true">1</span><h2 class="tx h"><span class="c">// 전문가 트랙 (SM-CDR)</span></h2></div>
+  <div class="ln"><span class="no" aria-hidden="true">2</span><span class="tx"><span class="j">const</span> <span class="k">char</span> *<span class="v">track</span>[<span class="n">6</span>] = {</span></div>
+  <div class="ln"><span class="no" aria-hidden="true">3</span><span class="tx">    <span class="s">"네트워크/사물인터넷(IoT) 소프트웨어 전문가"</span>,</span></div>
+  <div class="ln"><span class="no" aria-hidden="true">4</span><span class="tx">    <span class="s">"블록체인, 정보보호 및 보안 전문가"</span>,</span></div>
+  <div class="ln"><span class="no" aria-hidden="true">5</span><span class="tx">    <span class="s">"빅데이터 소프트웨어 전문가"</span>,</span></div>
+  <div class="ln"><span class="no" aria-hidden="true">6</span><span class="tx">    <span class="s">"임베디드소프트웨어 전문가"</span>,</span></div>
+  <div class="ln"><span class="no" aria-hidden="true">7</span><span class="tx">    <span class="s">"데이터베이스 전문가"</span>,</span></div>
+  <div class="ln"><span class="no" aria-hidden="true">8</span><span class="tx">    <span class="s">"빅데이터 및 인공지능 소프트웨어 전문가"</span>,</span></div>
+  <div class="ln"><span class="no" aria-hidden="true">9</span><span class="tx">};</span></div>
+  <div class="ln"><span class="no" aria-hidden="true">10</span><span class="tx"></span></div>
+  <div class="ln"><span class="no" aria-hidden="true">11</span><h2 class="tx h"><span class="c">// 배우는 방식</span></h2></div>
+  <div class="ln"><span class="no" aria-hidden="true">12</span><span class="tx"><span class="j">const</span> <span class="k">char</span> *<span class="v">method</span>[<span class="n">4</span>] = {</span></div>
+  <div class="ln"><span class="no" aria-hidden="true">13</span><span class="tx">    <span class="s">"현장실무프로젝트"</span>,</span></div>
+  <div class="ln"><span class="no" aria-hidden="true">14</span><span class="tx">    <span class="s">"국내외 인턴십"</span>,</span></div>
+  <div class="ln"><span class="no" aria-hidden="true">15</span><span class="tx">    <span class="s">"전문가 세미나"</span>,</span></div>
+  <div class="ln"><span class="no" aria-hidden="true">16</span><span class="tx">    <span class="s">"CEO 강좌"</span>,</span></div>
+  <div class="ln"><span class="no" aria-hidden="true">17</span><span class="tx">};</span></div></div>
+  </main>
+  <aside class="term" id="term" aria-label="터미널"><div><span class="pr">$</span> ./software.smu --year 1</div><div>1학년 과목입니다.</div></aside>
+  <footer class="st"><span>C</span><span id="stt">UTF-8 · 2026학년도 기준</span></footer>
 </div>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

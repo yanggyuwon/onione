@@ -5,17 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>상명대학교 소프트웨어학과</title>
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body data-page="notice">
-<div class="win" id="win">
-  <div class="tt"><span class="tab"><span class="ci">C</span><span>software.smu.c</span><span class="x">✕</span></span></div>
-  <div class="menu" id="menu"></div>
+<div class="win ac-s" id="win">
+  <header class="tt"><h1 class="sr">상명대학교 소프트웨어학과 공지와 학사일정</h1><span class="tab"><span class="ci">C</span><span>software.smu.c</span><span class="x">✕</span></span></header>
+  <nav class="menu" id="menu" aria-label="주 메뉴"><a href="student.html">홈</a><a href="notice.html" class="cur" aria-current="page">공지와 학사일정</a><a href="curriculum.html?from=student">교육과정</a><a href="faculty.html?from=student">교수진과 연구실</a><a class="sp sp-o" href="admission.html">입학 희망자 쪽으로 ↗</a></nav>
   <div class="years" id="years" hidden></div>
-  <div class="ed" id="ed"><noscript>자바스크립트를 켜면 상명대학교 소프트웨어학과 홈페이지를 볼 수 있습니다.</noscript></div>
-  <div class="term" id="term"></div>
-  <div class="st"><span>C</span><span id="stt"></span></div>
+  <main class="ed" id="ed">
+  <div class="ln"><span class="no" aria-hidden="true">1</span><h2 class="tx h"><span class="c">// 재학생 · 공지와 학사일정</span></h2></div>
+  <div class="ln"><span class="no" aria-hidden="true">2</span><span class="tx"></span></div>
+  <div class="ln"><span class="no" aria-hidden="true">3</span><h2 class="tx h"><span class="c">// 공지 보기</span></h2></div>
+  <div class="ln"><span class="no" aria-hidden="true">4</span><span class="tx"><span class="k">int</span> <span class="v">onlyOpen</span> = <span class="chip on" data-f="0" role="button" tabindex="0">0 : 전체</span><span class="chip" data-f="1" role="button" tabindex="0">1 : 마감 전</span></span></div>
+  <div class="ln"><span class="no" aria-hidden="true">5</span><span class="tx"></span></div>
+  <div class="ln"><span class="no" aria-hidden="true">6</span><h2 class="tx h"><span class="c">// 공지 · 최신 순</span></h2></div>
+  <div class="ln"><span class="no" aria-hidden="true">7</span><span class="tx"><span class="k">struct</span> <span class="t">notice</span> <span class="v">list</span>[<span class="n">6</span>] = {</span></div>
+  <div class="grp n" role="button" tabindex="0" data-n="0">
+  <div class="ln"><span class="no" aria-hidden="true">8</span><span class="tx">    {<span class="s">"2026-12-10"</span>, <span class="s">"[설문] 학과명 변경 관련 학생 의견 수렴"</span>, .<span class="v">due</span> = <span class="s">"12/17"</span>},  <span class="tag">// D-day</span></span></div></div>
+  <div class="grp n past" role="button" tabindex="0" data-n="1">
+  <div class="ln"><span class="no" aria-hidden="true">9</span><span class="tx">    {<span class="s">"2026-11-24"</span>, <span class="s">"2027학년도 1학기 진입 미래설계학기(학점)제 신청 안내"</span>, .<span class="v">due</span> = <span class="s">"12/11"</span>},  <span class="c">// 마감</span></span></div></div>
+  <div class="grp n past" role="button" tabindex="0" data-n="2">
+  <div class="ln"><span class="no" aria-hidden="true">10</span><span class="tx">    {<span class="s">"2026-11-20"</span>, <span class="s">"학과 전공교육과정 의견 수렴 설문조사 [필수]"</span>, .<span class="v">due</span> = <span class="s">"11/24"</span>},  <span class="c">// 마감</span></span></div></div>
+  <div class="grp n" role="button" tabindex="0" data-n="3">
+  <div class="ln"><span class="no" aria-hidden="true">11</span><span class="tx">    {<span class="s">"2026-11-13"</span>, <span class="s">"[혁신] 2026학년도 제2학기 캡스톤디자인 경진대회 참가신청 및 결과보고서 제출 안내"</span>},</span></div></div>
+  <div class="grp n" role="button" tabindex="0" data-n="4">
+  <div class="ln"><span class="no" aria-hidden="true">12</span><span class="tx">    {<span class="s">"2026-11-03"</span>, <span class="s">"[소프트웨어학과] SM-CDR+ 나비오름 신청 안내"</span>},</span></div></div>
+  <div class="grp n" role="button" tabindex="0" data-n="5">
+  <div class="ln"><span class="no" aria-hidden="true">13</span><span class="tx">    {<span class="s">"2026-10-22"</span>, <span class="s">"[모집] 상명대학교 인공지능 연구실(SMAI Lab) 학생 연구원 모집"</span>},</span></div></div>
+  <div class="ln"><span class="no" aria-hidden="true">14</span><span class="tx">};</span></div>
+  <div class="ln"><span class="no" aria-hidden="true">15</span><span class="tx"></span></div>
+  <div class="ln"><span class="no" aria-hidden="true">16</span><h2 class="tx h"><span class="c">// 학사일정 · 달 고르기</span></h2></div>
+  <div class="ln"><span class="no" aria-hidden="true">17</span><span class="tx"><span class="k">int</span> <span class="v">month</span> = <span class="chip on" data-m="12월" role="button" tabindex="0">12월</span><span class="chip" data-m="1월" role="button" tabindex="0">1월</span><span class="chip" data-m="2월" role="button" tabindex="0">2월</span></span></div>
+  <div class="ln"><span class="no" aria-hidden="true">18</span><span class="tx"></span></div>
+  <div class="ln"><span class="no" aria-hidden="true">19</span><span class="tx"><span class="k">struct</span> <span class="t">schedule</span> <span class="v">calendar</span>[<span class="n">6</span>] = {</span></div>
+  <div class="grp n" role="button" tabindex="0" data-c="0">
+  <div class="ln"><span class="no" aria-hidden="true">20</span><span class="tx">    {<span class="s">"12.01 ~ 01.05"</span>, <span class="s">"2026-2학기 기말강의평가"</span>},  <span class="tag">// 진행 중</span></span></div></div>
+  <div class="grp n past" role="button" tabindex="0" data-c="1">
+  <div class="ln"><span class="no" aria-hidden="true">21</span><span class="tx">    {<span class="s">"12.08 ~ 12.14"</span>, <span class="s">"2026-2학기 기말고사"</span>},  <span class="c">// 종료</span></span></div></div>
+  <div class="grp n" role="button" tabindex="0" data-c="2">
+  <div class="ln"><span class="no" aria-hidden="true">22</span><span class="tx">    {<span class="s">"12.08 ~ 12.27"</span>, <span class="s">"2026-2학기 성적입력"</span>},  <span class="tag">// 진행 중</span></span></div></div>
+  <div class="grp n" role="button" tabindex="0" data-c="3">
+  <div class="ln"><span class="no" aria-hidden="true">23</span><span class="tx">    {<span class="s">"12.15 ~ 12.21"</span>, <span class="s">"2026-2학기 자율보강(기말고사)주간"</span>},  <span class="tag">// 진행 중</span></span></div></div>
+  <div class="grp n" role="button" tabindex="0" data-c="4">
+  <div class="ln"><span class="no" aria-hidden="true">24</span><span class="tx">    {<span class="s">"12.22"</span>, <span class="s">"2026-동계방학 시작"</span>},  <span class="tag">// D-5</span></span></div></div>
+  <div class="grp n" role="button" tabindex="0" data-c="5">
+  <div class="ln"><span class="no" aria-hidden="true">25</span><span class="tx">    {<span class="s">"12.22 ~ 01.08"</span>, <span class="s">"2026-동계 계절수업"</span>},  <span class="tag">// D-5</span></span></div></div>
+  <div class="ln"><span class="no" aria-hidden="true">26</span><span class="tx">};</span></div>
+  </main>
+  <aside class="term" id="term" aria-label="터미널"><div><span class="pr">$</span> <span>./software.smu --notice</span></div><div>공지를 눌러 보세요. 달을 바꾸면 학사일정이 바뀝니다.</div></aside>
+  <footer class="st"><span>C</span><span id="stt">UTF-8 · 2026-12 기준</span></footer>
 </div>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

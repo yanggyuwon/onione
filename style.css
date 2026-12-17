@@ -11,13 +11,13 @@ body{margin:0;overflow:hidden;height:100vh;display:flex;flex-direction:column;ba
 .tab .ci{color:#519aba;font-weight:700;font-size:14.4px}
 .tab .x{color:#bfbfbf;font-size:16.2px;line-height:1;margin-left:12.6px}
 .menu{flex:none;display:flex;gap:1.8px;background:#191A1B;padding:0 12.6px;border-bottom:1px solid #2A2B2C;font-size:12.6px}
-.menu span{padding:9px 14.4px;color:#8C8C8C;border-bottom:1.8px solid transparent}
-.menu span.cur{color:#ededed;border-bottom-color:var(--a)}
-.menu span.sp{margin-left:auto}
-.menu span.sp-o{color:#FF8A1F}
-.menu span.sp-s{color:#4DB8F5}
+.menu a{padding:9px 14.4px;color:#8C8C8C;border-bottom:1.8px solid transparent;text-decoration:none}
+.menu a.cur{color:#ededed;border-bottom-color:var(--a)}
+.menu a.sp{margin-left:auto}
+.menu a.sp-o{color:#FF8A1F}
+.menu a.sp-s{color:#4DB8F5}
 .menu[hidden],.years[hidden]{display:none}
-.menu span{cursor:pointer;user-select:none}.menu span:hover{color:#ededed}
+.menu a{cursor:pointer;user-select:none}.menu a:hover{color:#ededed}
 .grp.past .s,.grp.past .v,.grp.past .n,.grp.past .c{color:#8b949e}.tag{color:#4DB8F5;font-weight:500}
 .years{flex:none;display:flex;gap:7.2px;align-items:center;padding:9px 14.4px;border-bottom:1px solid #2A2B2C;background:#191A1B}
 .yl{font-size:11.7px;color:#fff;margin-right:3.6px}
@@ -28,6 +28,10 @@ body{margin:0;overflow:hidden;height:100vh;display:flex;flex-direction:column;ba
 .ln{display:flex}
 .no{width:48.6px;text-align:right;padding-right:16.2px;color:#858889;flex:none;user-select:none}
 .tx{white-space:pre-wrap;overflow-wrap:anywhere;flex:1;min-width:0;padding-right:14.4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+a.grp{display:block;color:inherit;text-decoration:none}
+a.lens{display:block}
+.tx.h{margin:0;font:inherit}
 .grp{border-left:2.7px solid transparent;position:relative;cursor:pointer}
 .grp.a{border-left-color:#FF8A1F}.grp.b{border-left-color:#4DB8F5}.grp.n{border-left-color:#4DB8F5}
 .grp.a:hover,.grp.a.sel{background:rgba(255,138,31,.16)}

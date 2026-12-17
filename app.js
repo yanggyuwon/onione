@@ -5,16 +5,16 @@ var LEAVING=NAV.type==='reload'&&PG!=='first';
 if(LEAVING)location.replace('index.html');
 var win=document.getElementById('win');
 function L(t){return t.replace(/@([ktvsncpfmeju])\[\[(.*?)\]\]/g,function(a,c,x){return '<span class="'+c+'">'+x+'</span>';});}
-function ln(n,t){return '<div class="ln"><span class="no">'+n+'</span><span class="tx">'+t+'</span></div>';}
+function ln(n,t){var h=/^<span class="c">\/\/[^<]*<\/span>$/.test(t);return '<div class="ln"><span class="no" aria-hidden="true">'+n+'</span>'+(h?'<h2 class="tx h">'+t+'</h2>':'<span class="tx">'+t+'</span>')+'</div>';}
 function act(el,fn){el.setAttribute('role','button');el.setAttribute('tabindex','0');el.onclick=fn;el.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();fn();}};}
 function T(rows){var h='';rows.forEach(function(r){h+='<div'+(r[0]==='m'?' class="mt"':'')+'>'+(r[0]==='p'?'<span class="pr">$</span> ':r[0]==='g'?'<span class="pr">&gt;&gt;</span> ':'')+r[1]+'</div>';});document.getElementById('term').innerHTML=h;}
 var aud=new URLSearchParams(location.search).get('from')==='student'?'s':'p';
+function href(s){return PAGE[s]+((s==='curr'||s==='fac')&&aud==='s'?'?from=student':'');}
 var TO={'교육과정':'curr','교수진과 연구실':'fac','공지와 학사일정':'notice'};
 function menu(items,cur,sp,spc,acc){
   var m=document.getElementById('menu');m.innerHTML='';
-  items.forEach(function(x){var e=document.createElement('span');e.textContent=x;if(x===cur)e.className='cur';
-    act(e,function(){go(x==='홈'?(aud==='s'?'stu':'home'):TO[x]);});m.appendChild(e);});
-  if(sp){var e=document.createElement('span');e.className='sp '+(spc==='#4DB8F5'?'sp-s':'sp-o');e.textContent=sp;act(e,function(){go(sp.indexOf('재학생')===0?'stu':'home');});m.appendChild(e);}
+  items.forEach(function(x){var e=document.createElement('a');e.textContent=x;e.setAttribute('href',href(x==='홈'?(aud==='s'?'stu':'home'):TO[x]));if(x===cur){e.className='cur';e.setAttribute('aria-current','page');}m.appendChild(e);});
+  if(sp){var e=document.createElement('a');e.className='sp '+(spc==='#4DB8F5'?'sp-s':'sp-o');e.textContent=sp;e.setAttribute('href',href(sp.indexOf('재학생')===0?'stu':'home'));m.appendChild(e);}
   m.hidden=!(items.length||sp);
   win.classList.remove('ac-s','ac-n');if(acc==='#4DB8F5')win.classList.add('ac-s');else if(acc!=='#FF8A1F')win.classList.add('ac-n');
 }
@@ -25,25 +25,24 @@ function menuFor(cur){
 function blocks(data,sel,onSel){
   var n=1,h='';
   data.forEach(function(b,bi){
-    if(b.lens){h+='<div class="lens" role="button" tabindex="0" data-to="'+b.to+'">'+b.lens+'</div>';return;}
+    if(b.lens){h+='<a class="lens" href="'+href(b.to)+'">'+b.lens+'</a>';return;}
     var rows='';b.l.forEach(function(t){rows+=ln(n++,L(t));});
-    if(b.g){h+='<div class="grp '+b.g+(sel===bi?' sel':'')+'" role="button" tabindex="0" data-b="'+bi+'">'+(b.run?'<span class="run">▶ 실행</span>':'')+rows+'</div>';}else h+=rows;
+    if(b.g){h+=(b.h?'<a class="grp '+b.g+(sel===bi?' sel':'')+'" href="'+href(b.h)+'">':'<div class="grp '+b.g+(sel===bi?' sel':'')+'" role="button" tabindex="0" data-b="'+bi+'">')+(b.run?'<span class="run">▶ 실행</span>':'')+rows+(b.h?'</a>':'</div>');}else h+=rows;
   });
   var ed=document.getElementById('ed');ed.innerHTML=h;
-  ed.querySelectorAll('.grp').forEach(function(g){act(g,function(){onSel(+g.dataset.b);});});
-  ed.querySelectorAll('.lens').forEach(function(g){act(g,function(){go(g.dataset.to);});});
+  ed.querySelectorAll('div.grp').forEach(function(g){act(g,function(){onSel(+g.dataset.b);});});
 }
 var FIRST=[
  {l:['@c[[// 상명대학교 소프트웨어학과 홈페이지]]','@p[[#include]] @s[[&lt;stdio.h&gt;]]','@p[[#include]] @s[[&lt;software.smu&gt;]]','']},
- {g:'a',run:1,k:'입학 희망자',l:['@c[[// 입학 희망자]]','@j[[const]] @k[[char]] *@f[[prospective]](@k[[void]]) {','    @p[[return]] @s[["학과 소개 · 교육과정 · 교수진"]];','}']},
+ {g:'a',run:1,h:'home',k:'입학 희망자',l:['@c[[// 입학 희망자]]','@j[[const]] @k[[char]] *@f[[prospective]](@k[[void]]) {','    @p[[return]] @s[["학과 소개 · 교육과정 · 교수진"]];','}']},
  {l:['']},
- {g:'b',run:1,k:'재학생',l:['@c[[// 재학생]]','@j[[const]] @k[[char]] *@f[[student]](@k[[void]]) {','    @p[[return]] @s[["공지와 학사일정 · 교육과정 · 교수진"]];','}']},
+ {g:'b',run:1,h:'stu',k:'재학생',l:['@c[[// 재학생]]','@j[[const]] @k[[char]] *@f[[student]](@k[[void]]) {','    @p[[return]] @s[["공지와 학사일정 · 교육과정 · 교수진"]];','}']},
  {l:['']},
  {l:['@k[[int]] @f[[main]](@k[[void]]) {','    @u[[printf]](@s[["반갑습니다! 상명대학교 소프트웨어학과에 오신 것을 환영합니다.]]@e[[\\n]]@s[["]]);','    @p[[return]] @n[[0]];','}']}
 ];
 function showFirst(sel,msg){
   win.className='win none';menu([],'',null,'','#2A2B2C');document.getElementById('years').hidden=true;
-  blocks(FIRST,sel,function(bi){go(FIRST[bi].k==='재학생'?'stu':'home');});
+  blocks(FIRST,sel,function(){});
   var r=[['p','gcc software.smu.c -o software.smu &amp;&amp; ./software.smu'],['','반갑습니다! 상명대학교 소프트웨어학과에 오신 것을 환영합니다.']];if(msg)r.push(['g',msg]);T(r);
   document.getElementById('stt').textContent='UTF-8 · 상명대학교 소프트웨어학과';
 }
@@ -65,9 +64,9 @@ function showHome(){
 var STU=[
  {l:['@c[[// 재학생]]','@p[[#include]] @s[[&lt;stdio.h&gt;]]','']},
  {l:['@c[[// 최근 공지 · 2026-12 기준]]','@k[[struct]] @t[[notice]] @v[[recent]][@n[[3]]] = {']},
- {g:'n',l:['    {@s[["2026-12-10"]], @s[["[설문] 학과명 변경 관련 학생 의견 수렴"]], .@v[[due]] = @s[["12/17"]]},']},
- {g:'n',l:['    {@s[["2026-11-24"]], @s[["2027학년도 1학기 진입 미래설계학기(학점)제 신청 안내"]], .@v[[due]] = @s[["12/11"]]},']},
- {g:'n',l:['    {@s[["2026-11-20"]], @s[["학과 전공교육과정 의견 수렴 설문조사 [필수]"]], .@v[[due]] = @s[["11/24"]]},']},
+ {g:'n',h:'notice',l:['    {@s[["2026-12-10"]], @s[["[설문] 학과명 변경 관련 학생 의견 수렴"]], .@v[[due]] = @s[["12/17"]]},']},
+ {g:'n',h:'notice',l:['    {@s[["2026-11-24"]], @s[["2027학년도 1학기 진입 미래설계학기(학점)제 신청 안내"]], .@v[[due]] = @s[["12/11"]]},']},
+ {g:'n',h:'notice',l:['    {@s[["2026-11-20"]], @s[["학과 전공교육과정 의견 수렴 설문조사 [필수]"]], .@v[[due]] = @s[["11/24"]]},']},
  {l:['};']},
  {lens:'▶ 공지와 학사일정에서 전체 보기',to:'notice'},
  {l:['','@c[[// 다가오는 일정]]','@k[[struct]] @t[[schedule]] @v[[upcoming]][@n[[4]]] = {','    {@s[["12.15 ~ 12.21"]], @s[["2026-2학기 자율보강(기말고사)주간"]]},','    {@s[["12.22"]], @s[["2026-동계방학 시작"]]},','    {@s[["01.11"]], @s[["2026-2학기 성적확정"]]},','    {@s[["01.29 ~ 02.01"]], @s[["2027-1학기 장바구니 수강신청(1차)"]]},','};','']},
@@ -75,7 +74,7 @@ var STU=[
 ];
 function showStu(sel,msg){
   win.className='win';menu(['홈','공지와 학사일정','교육과정','교수진과 연구실'],'홈','입학 희망자 쪽으로 ↗','#FF8A1F','#4DB8F5');document.getElementById('years').hidden=true;
-  blocks(STU,sel===undefined?null:sel,function(bi){go('notice');});
+  blocks(STU,sel===undefined?null:sel,function(){});
   var r=[['p','./software.smu --student'],['','재학생 홈. 공지를 눌러 보세요.']];if(msg)r.push(['g',msg]);T(r);
   document.getElementById('stt').textContent='UTF-8 · 2026-12 기준';
 }
@@ -233,10 +232,6 @@ function showNotice(){
   document.getElementById('stt').textContent='UTF-8 · 2026-12 기준';
 }
 var PAGE={first:'index.html',home:'admission.html',stu:'student.html',curr:'curriculum.html',fac:'faculty.html',notice:'notice.html'};
-function go(s){
-  if(s==='home')aud='p';if(s==='stu')aud='s';
-  location.href=PAGE[s]+((s==='curr'||s==='fac')&&aud==='s'?'?from=student':'');
-}
 if(!LEAVING){
 if(PG==='stu')aud='s';
 ({first:showFirst,home:showHome,stu:showStu,curr:showCurr,fac:showFac,notice:showNotice})[PG]();
